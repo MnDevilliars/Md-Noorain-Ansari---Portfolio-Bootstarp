@@ -3,7 +3,6 @@ import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } fr
 import {
   Smartphone,
   Download,
-  ExternalLink,
   Youtube,
   CheckCircle2,
   BrainCircuit,
@@ -74,7 +73,7 @@ export default function GanitKakshaShowcase() {
         <div className="relative rounded-xl arch-plate-elevated p-6 sm:p-10 overflow-hidden">
           <div className="relative z-10 grid gap-10 lg:grid-cols-12 items-center">
             {/* Left: Feature Storytelling + Architecture + APK Download */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 min-w-0 space-y-6">
               {/* Feature Tabs */}
               <div className="flex flex-wrap gap-2">
                 {GANIT_KAKSHA.tabs.map((tab) => {
@@ -157,24 +156,14 @@ export default function GanitKakshaShowcase() {
               {/* APK Download & External Links (preserved) */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticButton
-                  href={GANIT_KAKSHA.apkDownloadUrl}
-                  download="GanitKaksha_16112026.apk"
+                  href={GANIT_KAKSHA.apkViewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2 rounded-lg bg-[#C6FF5E] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#090B0D] transition-all hover:brightness-105"
                 >
                   <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                   Download Ganit-Kaksha APK
                 </MagneticButton>
-
-                <a
-                  href={GANIT_KAKSHA.apkViewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#101417] px-4 py-3.5 font-mono text-xs font-medium text-[#E9EDF0] hover:border-[#C6FF5E]/45 hover:text-[#C6FF5E] transition"
-                >
-                  <Smartphone className="h-4 w-4 text-[#C6FF5E]" />
-                  View on Google Drive
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
 
                 <a
                   href={GANIT_KAKSHA.youtubeUrl}
@@ -254,8 +243,9 @@ export default function GanitKakshaShowcase() {
 
                   {/* Hardware Screen Footer CTA */}
                   <a
-                    href={GANIT_KAKSHA.apkDownloadUrl}
-                    download="GanitKaksha_16112026.apk"
+                    href={GANIT_KAKSHA.apkViewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 w-full rounded-lg bg-[#C6FF5E] py-2.5 font-mono text-xs font-bold text-[#090B0D] hover:brightness-105 transition"
                   >
                     <Download className="h-3.5 w-3.5" />

@@ -148,7 +148,7 @@ export default function Contact() {
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Direct Contact Info */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <SpatialCard className="p-6 h-full">
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <div>
@@ -218,7 +218,7 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <SpatialCard className="p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="relative z-10 space-y-4">
                 {/* Honeypot anti-spam field */}

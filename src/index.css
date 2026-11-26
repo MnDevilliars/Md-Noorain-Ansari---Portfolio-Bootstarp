@@ -18,13 +18,21 @@
     background-color: #090B0D;
     color: #E9EDF0;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #090B0D;
     color: #E9EDF0;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   code, pre, .font-mono {
@@ -60,22 +68,22 @@
   background-size: 64px 64px;
 }
 
-/* Architectural matte surface with crisp separation from 3D background */
+/* Balanced translucent architectural glass so 3D background subtly shows through while keeping text sharp */
 .arch-plate {
-  background: linear-gradient(180deg, rgba(24, 30, 35, 0.92) 0%, rgba(16, 20, 24, 0.96) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(22, 28, 34, 0.68) 0%, rgba(13, 17, 21, 0.78) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .arch-plate-elevated {
-  background: linear-gradient(180deg, rgba(24, 30, 35, 0.96) 0%, rgba(13, 17, 20, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(24, 30, 36, 0.8) 0%, rgba(12, 16, 20, 0.88) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 24px 48px -18px rgba(0, 0, 0, 0.72);
 }
 

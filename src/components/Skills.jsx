@@ -152,7 +152,7 @@ export default function Skills() {
         {/* Architecture Grid */}
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           {/* Left: Connected 4-Layer Architecture Diagram */}
-          <div className="lg:col-span-7 relative">
+          <div className="lg:col-span-7 min-w-0 relative">
             {ARCHITECTURE_LAYERS.map((layer, idx) => {
               const isActive = layer.id === activeLayerId;
               const Icon = layer.icon;

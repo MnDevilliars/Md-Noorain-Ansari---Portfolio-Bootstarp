@@ -61,7 +61,7 @@ export default function Hero() {
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Editorial Engineering Composition */}
-          <div className="relative lg:col-span-7 space-y-6">
+          <div className="relative lg:col-span-7 min-w-0 space-y-6">
             {/* Soft readability scrim behind hero text so 3D background never mixes with copy */}
             <div
               className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl"

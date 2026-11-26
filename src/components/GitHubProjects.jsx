@@ -26,29 +26,29 @@ export default function GitHubProjects() {
       : GITHUB_REPOS.filter((r) => r.langFilter === filter);
 
   return (
-    <section id="github" className="py-24 px-4">
+    <section id="github" className="py-16 sm:py-24 px-4">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_CONFIG}
           transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-          className="mb-10 flex flex-wrap items-end justify-between gap-6"
+          className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-4 sm:gap-6"
         >
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF5E]">
               03 // OPEN SOURCE &amp; REPOSITORIES
             </span>
-            <h2 className="mt-2 font-condensed text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#E9EDF0]">
+            <h2 className="mt-2 font-condensed text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#E9EDF0]">
               <ScrambleText text="GitHub Repositories" />
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#77828C]">
+            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-[#9BA6B0]">
               Production &amp; exploratory repositories from{' '}
               <span className="font-mono text-[#E9EDF0]">@MnDevilliars</span> — Java, Spring Boot, Angular, and live Vercel builds.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {FILTERS.map((f) => {
               const active = filter === f;
               return (
@@ -56,10 +56,10 @@ export default function GitHubProjects() {
                   key={f}
                   type="button"
                   onClick={() => setFilter(f)}
-                  className={`relative rounded-lg px-3.5 py-2 font-mono text-xs transition-colors ${
+                  className={`relative rounded-lg px-3 py-1.5 sm:px-3.5 sm:py-2 font-mono text-[11px] sm:text-xs transition-colors ${
                     active
                       ? 'text-[#090B0D] font-semibold'
-                      : 'bg-[#151A1E] border border-white/[0.08] text-[#77828C] hover:text-[#E9EDF0]'
+                      : 'bg-[#151A1E]/80 border border-white/[0.08] text-[#9BA6B0] hover:text-[#E9EDF0]'
                   }`}
                 >
                   {active && (
@@ -78,7 +78,7 @@ export default function GitHubProjects() {
               href={PROFILE.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101417] px-3.5 py-2 font-mono text-xs text-[#E9EDF0] hover:border-[#C6FF5E]/50 hover:text-[#C6FF5E] transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101417]/80 px-3 py-1.5 sm:px-3.5 sm:py-2 font-mono text-[11px] sm:text-xs text-[#E9EDF0] hover:border-[#C6FF5E]/50 hover:text-[#C6FF5E] transition"
             >
               <Github className="h-3.5 w-3.5" />
               All Repos
@@ -86,55 +86,59 @@ export default function GitHubProjects() {
           </div>
         </motion.div>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3.5 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visibleRepos.map((repo, idx) => (
               <SpatialCard
                 key={repo.name}
                 delay={idx * 0.04}
-                className={`p-6 flex flex-col justify-between ${
-                  repo.featured ? 'border-white/[0.12]' : ''
+                className={`p-4 sm:p-6 flex flex-col justify-between ${
+                  repo.featured ? 'border-white/[0.14]' : ''
                 }`}
               >
                 <div className="relative z-10">
-                  <div className="flex items-start justify-between gap-2 mb-4">
-                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#101417] border border-white/[0.08] text-[#C6FF5E]">
-                      <FolderGit2 className="h-4 w-4" />
+                  {/* Compact inline header for mobile efficiency */}
+                  <div className="flex items-start justify-between gap-2.5 mb-2.5 sm:mb-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#090B0D]/75 border border-white/[0.08] text-[#C6FF5E]">
+                        <FolderGit2 className="h-4 w-4" />
+                      </div>
+                      <h3 className="font-display text-sm sm:text-base font-bold text-[#E9EDF0] leading-snug break-words group-hover:text-[#C6FF5E] transition-colors">
+                        {repo.name.replace(/-/g, ' ')}
+                      </h3>
                     </div>
-                    <div className="flex items-center gap-2">
+
+                    <div className="flex items-center gap-1.5 shrink-0">
                       {repo.featured && (
-                        <span className="rounded border border-[#C6FF5E]/30 bg-[#C6FF5E]/10 px-2 py-0.5 font-mono text-[10px] uppercase text-[#C6FF5E]">
+                        <span className="rounded border border-[#C6FF5E]/30 bg-[#C6FF5E]/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#C6FF5E]">
                           Featured
                         </span>
                       )}
                       {repo.stars > 0 && (
-                        <span className="inline-flex items-center gap-1 font-mono text-xs text-[#E9EDF0]">
-                          <Star className="h-3.5 w-3.5 fill-[#C6FF5E] text-[#C6FF5E]" />
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E9EDF0]">
+                          <Star className="h-3 w-3 fill-[#C6FF5E] text-[#C6FF5E]" />
                           {repo.stars}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#E9EDF0] break-words group-hover:text-[#C6FF5E] transition-colors">
-                    {repo.name.replace(/-/g, ' ')}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#77828C] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#9BA6B0] leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {repo.description}
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#77828C]">
+                <div className="relative z-10 mt-3.5 sm:mt-5 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono text-[#9BA6B0]">
                     <span
-                      className={`h-2 w-2 rounded-full ${
+                      className={`h-2 w-2 rounded-full shrink-0 ${
                         LANG_COLORS[repo.language] || 'bg-[#E9EDF0]'
                       }`}
                     />
-                    <span className="truncate max-w-[140px]">{repo.language}</span>
+                    <span className="truncate max-w-[145px]">{repo.language}</span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     {repo.homepage && (
                       <a
                         href={repo.homepage}
@@ -150,7 +154,7 @@ export default function GitHubProjects() {
                       href={repo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded bg-[#101417] border border-white/[0.08] px-2.5 py-1 font-mono text-[11px] text-[#E9EDF0] hover:border-[#C6FF5E]/40 hover:text-[#C6FF5E] transition"
+                      className="inline-flex items-center gap-1 rounded bg-[#090B0D]/75 border border-white/[0.08] px-2.5 py-1 font-mono text-[11px] text-[#E9EDF0] hover:border-[#C6FF5E]/40 hover:text-[#C6FF5E] transition"
                     >
                       Code
                       <ExternalLink className="h-3 w-3" />

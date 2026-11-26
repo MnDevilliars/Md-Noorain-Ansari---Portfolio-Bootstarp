@@ -16,7 +16,7 @@ import { PROFILE } from './data/portfolioData';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-transparent text-[#E9EDF0]">
+      <div className="relative min-h-screen overflow-x-clip bg-transparent text-[#E9EDF0]">
         <BootSequence />
         <ThreeBackground />
         <ScrollProgressHUD />
