@@ -74,7 +74,7 @@ export default function ScrollProgressHUD() {
         className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-[#C6FF5E] shadow-[0_0_10px_rgba(198,255,94,0.65)]"
       />
 
-      <div className="pointer-events-none fixed bottom-4 right-4 z-40 hidden lg:flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#101417]/90 backdrop-blur-md px-3.5 py-2 text-[11px] font-mono text-[#77828C] shadow-xl">
+      <div className="pointer-events-none fixed bottom-4 left-4 z-40 hidden lg:flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#101417]/90 backdrop-blur-md px-3.5 py-2 text-[11px] font-mono text-[#77828C] shadow-xl">
         <span className="flex items-center gap-1.5 text-[#C6FF5E]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#C6FF5E] animate-pulse" />
           <span ref={sectionRef}>00 // INDEX</span>

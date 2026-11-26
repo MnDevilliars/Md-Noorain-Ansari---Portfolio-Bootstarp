@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion';
 import ThreeBackground from './components/ThreeBackground';
 import BootSequence from './components/BootSequence';
 import ScrollProgressHUD from './components/ScrollProgressHUD';
+import GuideCharacter from './components/GuideCharacter';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
@@ -20,6 +21,7 @@ export default function App() {
         <BootSequence />
         <ThreeBackground />
         <ScrollProgressHUD />
+        <GuideCharacter />
         <Navbar />
         <main className="relative z-10">
           <Hero />
@@ -32,8 +34,9 @@ export default function App() {
           <Contact />
         </main>
         <footer className="relative z-10 border-t border-white/[0.08] bg-[#090B0D]/80 py-8 px-4 text-center text-xs font-mono text-[#77828C]">
-          <p>
-            <span className="text-[#C6FF5E]">&lt;/&gt;</span> &copy; {new Date().getFullYear()} {PROFILE.name} — React 18 • Three.js • Framer Motion
+          <p className="text-sm text-white/40">
+            <span className="text-[#C6FF5E]">©</span> {new Date().getFullYear()} <span className="text-[#C6FF5E]">{PROFILE.name}. </span>
+            Crafted with curiosity & code.
           </p>
         </footer>
       </div>

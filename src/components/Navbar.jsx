@@ -6,7 +6,7 @@ import { ARCHITECTURAL_SPRING, EDITORIAL_EASE } from '../utils/motion';
 import MagneticButton from './MagneticButton';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Index' },
+  { id: 'home', label: 'Home' },
   { id: 'ganit-kaksha', label: 'Ganit-Kaksha' },
   { id: 'experience', label: 'Experience' },
   { id: 'github', label: 'GitHub' },
