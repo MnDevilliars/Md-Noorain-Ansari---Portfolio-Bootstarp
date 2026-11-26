@@ -7,7 +7,7 @@ export const PROFILE = {
   phone: '+91 6291847733',
   cvUrl: '/Md_Noorain_CV.pdf',
   avatar: '/images/Noorain_Profile.jpg',
-  availability: 'Junior Software Engineer @ XLAYER Technologies',
+  availability: 'Software Engineer @ XLAYER Technologies',
   summary:
     'Java & Full-Stack Developer with 1.5+ years of hands-on experience building scalable web and mobile products using Core Java, Spring Boot, Angular, React, Node.js, and Flutter. Solved 200+ DSA problems and thrive in Agile engineering teams.',
   roles: [
@@ -176,7 +176,7 @@ export const METRICS = [
 
 export const EXPERIENCE = [
   {
-    role: 'Junior Software Engineer',
+    role: 'Software Engineer',
     company: 'XLAYER Technologies',
     location: 'Kolkata, India',
     period: 'Apr 2025 – Present',

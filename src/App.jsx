@@ -21,7 +21,7 @@ export default function App() {
         <ThreeBackground />
         <ScrollProgressHUD />
         <Navbar />
-        <main>
+        <main className="relative z-10">
           <Hero />
           <TechMarquee />
           <GanitKakshaShowcase />
@@ -31,7 +31,7 @@ export default function App() {
           <EducationAndAchievements />
           <Contact />
         </main>
-        <footer className="border-t border-white/[0.08] bg-[#090B0D]/80 py-8 px-4 text-center text-xs font-mono text-[#77828C]">
+        <footer className="relative z-10 border-t border-white/[0.08] bg-[#090B0D]/80 py-8 px-4 text-center text-xs font-mono text-[#77828C]">
           <p>
             <span className="text-[#C6FF5E]">&lt;/&gt;</span> &copy; {new Date().getFullYear()} {PROFILE.name} — React 18 • Three.js • Framer Motion
           </p>

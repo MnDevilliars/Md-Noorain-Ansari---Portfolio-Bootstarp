@@ -61,7 +61,15 @@ export default function Hero() {
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Editorial Engineering Composition */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="relative lg:col-span-7 space-y-6">
+            {/* Soft readability scrim behind hero text so 3D background never mixes with copy */}
+            <div
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 40% 45%, rgba(9,11,13,0.82) 0%, rgba(9,11,13,0.45) 60%, transparent 100%)',
+              }}
+            />
             {/* Live Status Coordinate Pill */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -120,7 +128,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.22, ease: EDITORIAL_EASE }}
-              className="max-w-xl text-sm sm:text-base leading-relaxed text-[#77828C]"
+              className="max-w-xl text-sm sm:text-base leading-relaxed text-[#B4BEC6]"
             >
               {PROFILE.summary}
             </motion.p>

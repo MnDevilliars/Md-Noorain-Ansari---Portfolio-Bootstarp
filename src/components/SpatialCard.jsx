@@ -68,6 +68,7 @@ export default function SpatialCard({
       ref={cardRef}
       initial={reducedMotion ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.99 }}
       viewport={VIEWPORT_CONFIG}
       transition={{ duration: 0.55, delay, ease: EDITORIAL_EASE }}
       style={

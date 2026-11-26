@@ -60,19 +60,23 @@
   background-size: 64px 64px;
 }
 
-/* Architectural matte surface replacing generic blurry glassmorphism */
+/* Architectural matte surface with crisp separation from 3D background */
 .arch-plate {
-  background: linear-gradient(180deg, rgba(27, 34, 39, 0.72) 0%, rgba(21, 26, 30, 0.88) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(24, 30, 35, 0.92) 0%, rgba(16, 20, 24, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .arch-plate-elevated {
-  background: linear-gradient(180deg, rgba(27, 34, 39, 0.92) 0%, rgba(16, 20, 23, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(24, 30, 35, 0.96) 0%, rgba(13, 17, 20, 0.98) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 24px 48px -18px rgba(0, 0, 0, 0.65);
+    0 24px 48px -18px rgba(0, 0, 0, 0.72);
 }
 
 /* Backward-compatible alias during incremental phase rollout */

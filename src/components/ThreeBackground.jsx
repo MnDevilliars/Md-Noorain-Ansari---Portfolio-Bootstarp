@@ -241,18 +241,18 @@ export default function ThreeBackground() {
 
         void main() {
           vec2 scrolledCoord = vWorldPos.xz + vec2(0.0, -uScroll * 26.0);
-          float minorGrid = gridFactor(scrolledCoord, 2.4, 1.05) * 0.12;
-          float majorGrid = gridFactor(scrolledCoord, 12.0, 1.35) * 0.24;
+          float minorGrid = gridFactor(scrolledCoord, 2.4, 1.05) * 0.09;
+          float majorGrid = gridFactor(scrolledCoord, 12.0, 1.35) * 0.18;
 
           vec2 cursorWorld = vec2(uMouse.x * 26.0, -5.0 + uMouse.y * 12.0);
           float distToCursor = length(vWorldPos.xz - cursorWorld);
-          float cursorGlow = smoothstep(26.0, 0.0, distToCursor) * 0.4;
+          float cursorGlow = smoothstep(26.0, 0.0, distToCursor) * 0.38;
 
           float distFade = smoothstep(105.0, 12.0, length(vWorldPos.xz));
           vec3 color = mix(uLineColor, uAccent, cursorGlow * 1.9);
           float alpha = (minorGrid + majorGrid + majorGrid * cursorGlow * 2.4) * distFade;
 
-          gl_FragColor = vec4(color, clamp(alpha, 0.0, 0.48));
+          gl_FragColor = vec4(color, clamp(alpha, 0.0, 0.34));
         }
       `,
     });
@@ -400,7 +400,7 @@ export default function ThreeBackground() {
         map: tex,
         color: baseHex,
         transparent: true,
-        opacity: isNearPlane ? 0.28 + Math.random() * 0.2 : 0.34 + Math.random() * 0.3,
+        opacity: isNearPlane ? 0.14 + Math.random() * 0.12 : 0.18 + Math.random() * 0.18,
         depthWrite: false,
       });
       spriteMats.push(mat);
@@ -449,17 +449,17 @@ export default function ThreeBackground() {
     }
 
     // ------------------------------------------------------------------
-    // 7. PRESERVED TORUSKNOT & ICOSAHEDRON WIREFRAME MANIFOLDS
+    // 7. PRESERVED TORUSKNOT & ICOSAHEDRON WIREFRAME MANIFOLDS (Perimeter Framing)
     // ------------------------------------------------------------------
     const torusGeo = new THREE.TorusKnotGeometry(4.4, 1.0, 96, 14);
     const torusMat = new THREE.MeshBasicMaterial({
       color: 0xc8d3dc,
       wireframe: true,
       transparent: true,
-      opacity: 0.11,
+      opacity: 0.065,
     });
     const torusKnot = new THREE.Mesh(torusGeo, torusMat);
-    torusKnot.position.set(-16, 6, -16);
+    torusKnot.position.set(-24, -4, -24);
     scene.add(torusKnot);
 
     const icoGeo = new THREE.IcosahedronGeometry(5.2, 1);
@@ -467,10 +467,10 @@ export default function ThreeBackground() {
       color: 0x3e6b6b,
       wireframe: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.085,
     });
     const icosahedron = new THREE.Mesh(icoGeo, icoMat);
-    icosahedron.position.set(17, -7, -18);
+    icosahedron.position.set(23, 8, -24);
     scene.add(icosahedron);
 
     // ------------------------------------------------------------------
@@ -491,9 +491,12 @@ export default function ThreeBackground() {
     };
 
     const onPointerDown = (e) => {
-      if (isMobile) return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = -(e.clientY / window.innerHeight - 0.5) * 2;
+      if (isMobile) {
+        mouse.tx = nx;
+        mouse.ty = ny;
+      }
       rippleUniforms.uPulseTime.value = clock.getElapsedTime();
       rippleUniforms.uPulseOrigin.value.set(nx * 34.0, ny * 20.0);
       interactionSurge = 1.0;
@@ -721,7 +724,7 @@ export default function ThreeBackground() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 -z-10 bg-[#090B0D] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 bg-[#090B0D] overflow-hidden"
       aria-hidden="true"
     >
       <div className="bg-coord-grid absolute inset-0 opacity-60" />
