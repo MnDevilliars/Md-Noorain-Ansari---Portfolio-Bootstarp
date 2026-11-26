@@ -6,10 +6,9 @@ const SECTIONS = [
   { id: 'ganit-kaksha', tag: '01 // GANIT-KAKSHA' },
   { id: 'experience', tag: '02 // EXPERIENCE' },
   { id: 'github', tag: '03 // REPOSITORIES' },
-  { id: 'projects', tag: '04 // CASE STUDIES' },
-  { id: 'skills', tag: '05 // ARCHITECTURE' },
-  { id: 'education', tag: '06 // CREDENTIALS' },
-  { id: 'contact', tag: '07 // CONNECT' },
+  { id: 'skills', tag: '04 // ARCHITECTURE' },
+  { id: 'education', tag: '05 // CREDENTIALS' },
+  { id: 'contact', tag: '06 // CONNECT' },
 ];
 
 export default function ScrollProgressHUD() {

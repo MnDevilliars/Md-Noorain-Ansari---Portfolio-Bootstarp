@@ -8,7 +8,6 @@ import TechMarquee from './components/TechMarquee';
 import GanitKakshaShowcase from './components/GanitKakshaShowcase';
 import Experience from './components/Experience';
 import GitHubProjects from './components/GitHubProjects';
-import Projects from './components/Projects';
 import Skills from './components/Skills';
 import EducationAndAchievements from './components/EducationAndAchievements';
 import Contact from './components/Contact';
@@ -28,7 +27,6 @@ export default function App() {
           <GanitKakshaShowcase />
           <Experience />
           <GitHubProjects />
-          <Projects />
           <Skills />
           <EducationAndAchievements />
           <Contact />

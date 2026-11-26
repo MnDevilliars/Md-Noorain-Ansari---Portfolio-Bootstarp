@@ -64,7 +64,8 @@ export default function Contact() {
     setFeedback('');
 
     try {
-      const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+      const web3Key =
+        import.meta.env.VITE_WEB3FORMS_KEY || 'd1772af4-a1e1-4b5b-9644-b39af177ec7f';
 
       if (web3Key) {
         const res = await fetchWithTimeout(
@@ -74,8 +75,10 @@ export default function Contact() {
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
               access_key: web3Key,
+              from_name: 'Portfolio Contact',
               name: form.name,
               email: form.email,
+              replyto: form.email,
               subject: `[Portfolio] ${form.subject}`,
               message: form.message,
             }),
@@ -133,7 +136,7 @@ export default function Contact() {
           className="mb-12"
         >
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF5E]">
-            07 // INITIATE CONNECTION
+            06 // INITIATE CONNECTION
           </span>
           <h2 className="mt-2 font-condensed text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#E9EDF0]">
             <ScrambleText text="Let's Engineer Together" />

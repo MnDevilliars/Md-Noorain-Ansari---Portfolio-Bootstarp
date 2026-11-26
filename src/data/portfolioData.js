@@ -19,7 +19,7 @@ export const PROFILE = {
   socials: {
     github: 'https://github.com/MnDevilliars',
     linkedin: 'https://www.linkedin.com/in/md-noorain',
-    youtube: 'https://youtube.com/@ganitkaksha-mdnoorainansar7725?si=xt0nxdrUMJqr0UKf',
+    youtube: 'https://www.youtube.com/@ganitkaksha-MdNoorain',
     twitter: 'https://x.com/MdNoorainAnsar5?t=zAlKNIkLDThBxSwdze_iAA&s=09',
   },
 };
@@ -32,7 +32,7 @@ export const GANIT_KAKSHA = {
   apkViewUrl: 'https://drive.google.com/file/d/1wzkjxlXE8muxiMO5McsgFnHOTCc8s8RX/view?usp=drivesdk',
   apkDownloadUrl: 'https://drive.usercontent.google.com/download?id=1wzkjxlXE8muxiMO5McsgFnHOTCc8s8RX&export=download&confirm=t',
   playStoreStatus: 'Submitted to Google Play (Under Review)',
-  youtubeUrl: 'https://youtube.com/@ganitkaksha-mdnoorainansar7725?si=xt0nxdrUMJqr0UKf',
+  youtubeUrl: 'https://www.youtube.com/@ganitkaksha-MdNoorain',
   privacyUrl: 'https://github.com/MnDevilliars/ganitkaksha-privacy',
   stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Flutter', 'AI Evaluation', 'Vercel', 'Render'],
   tabs: [
@@ -338,30 +338,6 @@ export const ACHIEVEMENTS = [
     subtitle: 'Ganit-Kaksha Educator',
     description:
       'Teaching mathematics and science concepts online and building a full-stack web + Flutter mobile ecosystem for students.',
-  },
-];
-
-export const VIDEOS = [
-  {
-    title: 'Trigonometry Class X — Part 1',
-    date: 'Ganit-Kaksha Series',
-    description: 'Angles, sides, and triangle relationships — the building blocks of trigonometry.',
-    image: '/images/project-img-4.jpeg',
-    url: 'https://youtu.be/JXcVU7p1tpw?si=xIr7nlGmD_EoDwS-',
-  },
-  {
-    title: 'Behaviour of Gases — Class X',
-    date: 'Ganit-Kaksha Series',
-    description: "Boyle's law, Charles' law, Ideal Gas Equation, absolute temperature and molar mass.",
-    image: '/images/project-img-3.jpeg',
-    url: 'https://youtu.be/RqCyfKfdL-Y?si=ku3FopwEAvQ2EFXc',
-  },
-  {
-    title: 'Periodic Table — Class X',
-    date: 'Ganit-Kaksha Series',
-    description: "Dobereiner's Triads, Newland's Law of Octaves, and Mendeleev's Periodic Table.",
-    image: '/images/project-img-5.jpeg',
-    url: 'https://youtu.be/ckcHOn4OQck?si=8WEle9MonFTDwbqU',
   },
 ];
 

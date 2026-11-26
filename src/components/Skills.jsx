@@ -132,7 +132,7 @@ export default function Skills() {
         >
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF5E]">
-              05 // SYSTEM ARCHITECTURE &amp; STACK
+              04 // SYSTEM ARCHITECTURE &amp; STACK
             </span>
             <h2 className="mt-2 font-condensed text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#E9EDF0]">
               <ScrambleText text="Engineering Stack Blueprint" />

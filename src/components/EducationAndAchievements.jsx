@@ -19,7 +19,7 @@ export default function EducationAndAchievements() {
           className="mb-12"
         >
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF5E]">
-            06 // CREDENTIALS &amp; MILESTONES
+            05 // CREDENTIALS &amp; MILESTONES
           </span>
           <h2 className="mt-2 font-condensed text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#E9EDF0]">
             <ScrambleText text="Education & Achievements" />
