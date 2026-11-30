@@ -29,9 +29,12 @@ export const GANIT_KAKSHA = {
   subtitle: 'Full-Stack Education Platform (Web + Flutter Android App)',
   tagline:
     'Built for a 4,500+ subscriber YouTube learning community — combining interactive quizzes, study notes, role-based dashboards, and AI-powered short-answer evaluation.',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ganitkaksha.app',
+  playStoreMarketUrl: 'market://details?id=com.ganitkaksha.app',
+  appPackage: 'com.ganitkaksha.app',
   apkViewUrl: 'https://drive.google.com/file/d/1wzkjxlXE8muxiMO5McsgFnHOTCc8s8RX/view?usp=drivesdk',
   apkDownloadUrl: 'https://drive.usercontent.google.com/download?id=1wzkjxlXE8muxiMO5McsgFnHOTCc8s8RX&export=download&confirm=t',
-  playStoreStatus: 'Submitted to Google Play (Under Review)',
+  playStoreStatus: 'Live on Google Play Store',
   youtubeUrl: 'https://www.youtube.com/@ganitkaksha-MdNoorain',
   privacyUrl: 'https://github.com/MnDevilliars/ganitkaksha-privacy',
   stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Flutter', 'AI Evaluation', 'Vercel', 'Render'],
@@ -78,14 +81,14 @@ export const GANIT_KAKSHA = {
     {
       id: 'mobile',
       label: 'Flutter Android App',
-      badge: 'APK Ready',
-      title: 'Cross-Platform Mobile App for 4,500+ Learners',
+      badge: 'Google Play Live',
+      title: 'Official Android App on Google Play for 4,500+ Learners',
       description:
-        'Built with Flutter & Dart for smooth mobile performance, submitted to Google Play Store (under review), and available for direct APK download right here.',
+        'Built with Flutter & Dart for smooth mobile performance, published and verified on Google Play Store with seamless over-the-air updates for learners.',
       highlights: [
         'Native-feel Flutter UI optimized for low-end & mid-range Android devices',
-        'Seamless sync with the MERN backend & MongoDB database',
-        'Direct APK download available via Google Drive',
+        'Direct 1-tap install via official Google Play Store',
+        'Seamless sync with MERN backend, cloud notes & AI grading engine',
       ],
     },
   ],
@@ -211,7 +214,7 @@ export const PROJECTS = [
     id: 'ganit-kaksha',
     title: 'Ganit-Kaksha — Education Platform (Web + App)',
     badge: 'Flagship Personal Project',
-    highlight: '4,500+ Subscribers • Google Play (Under Review)',
+    highlight: '4,500+ Subscribers • Live on Google Play Store',
     description:
       'Full-stack MERN web platform and Flutter mobile app built for a 4,500+ subscriber YouTube education channel. Features Admin, Teacher & Student role-based access, quiz practice, study notes, progress tracking, and AI-based short-answer evaluation.',
     image: '/images/project-img-1.webp',
@@ -222,6 +225,7 @@ export const PROJECTS = [
       'Unit & integration tests for backend APIs; frontend on Vercel, backend on Render',
     ],
     links: {
+      playstore: 'https://play.google.com/store/apps/details?id=com.ganitkaksha.app',
       github: 'https://github.com/MnDevilliars',
       youtube: 'https://youtube.com/@ganitkaksha-mdnoorainansar7725?si=xt0nxdrUMJqr0UKf',
     },

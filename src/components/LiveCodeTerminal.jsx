@@ -31,11 +31,11 @@ const TABS = [
       { ln: 2, code: '  community: "4,500+ YouTube Subscribers",', color: 'text-[#C6FF5E]' },
       { ln: 3, code: '  roles: ["Admin", "Teacher", "Student"],', color: 'text-[#C8D3DC]' },
       { ln: 4, code: '  aiGrading: true, // Short-answer evaluation', color: 'text-[#77828C]' },
-      { ln: 5, code: '  androidApk: "Google Play (Under Review)",', color: 'text-[#C8D3DC]' },
+      { ln: 5, code: '  androidApp: "Live on Google Play Store",', color: 'text-[#C6FF5E]' },
       { ln: 6, code: '  deploy: { web: "Vercel", api: "Render" }', color: 'text-[#C8D3DC]' },
       { ln: 7, code: '} as const;', color: 'text-[#E9EDF0]' },
     ],
-    output: '[ONLINE] Web (Vercel) + REST API (Render) + Flutter APK synced',
+    output: '[ONLINE] Web (Vercel) + REST API (Render) + Google Play App live',
     execTime: '9ms',
   },
 ];

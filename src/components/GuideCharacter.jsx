@@ -36,7 +36,7 @@ const SECTION_SCRIPTS = [
   {
     id: 'ganit-kaksha',
     tag: '01 // GANIT-KAKSHA',
-    message: '4,500+ learners! Grab the Android APK here.',
+    message: '4,500+ learners! Live on Google Play Store.',
     nextId: 'experience',
     nextLabel: 'Experience',
   },

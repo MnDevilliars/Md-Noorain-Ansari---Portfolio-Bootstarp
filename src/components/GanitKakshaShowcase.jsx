@@ -11,12 +11,41 @@ import {
   Server,
   Database,
   Globe,
+  QrCode,
+  ExternalLink,
+  Copy,
+  Check,
+  X,
 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { GANIT_KAKSHA } from '../data/portfolioData';
 import SpatialCard from './SpatialCard';
 import MagneticButton from './MagneticButton';
 import ScrambleText from './ScrambleText';
 import { ARCHITECTURAL_SPRING, EDITORIAL_EASE, VIEWPORT_CONFIG } from '../utils/motion';
+
+function GooglePlayIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M3.609 1.814C3.252 2.19 3 2.775 3 3.535v16.93c0 .76.252 1.345.609 1.721l.09.083 9.479-9.478v-.223L3.699 1.73l-.09.084z"
+        fill="#00E5FF"
+      />
+      <path
+        d="M17.34 16.953l-4.162-4.162v-.223l4.162-4.162.094.054 4.933 2.803c1.408.8 1.408 2.11 0 2.911l-4.933 2.803-.094-.024z"
+        fill="#FFD600"
+      />
+      <path
+        d="M13.178 12.568L3.609 22.137c.465.492 1.233.551 2.093.063l11.638-6.613-4.162-4.162v1.143z"
+        fill="#FF334B"
+      />
+      <path
+        d="M13.178 11.432l4.162-4.162L5.702 1.8c-.86-.488-1.628-.429-2.093.063l9.569 9.569z"
+        fill="#00E676"
+      />
+    </svg>
+  );
+}
 
 const TAB_ICONS = {
   student: BookOpen,
@@ -27,6 +56,8 @@ const TAB_ICONS = {
 
 export default function GanitKakshaShowcase() {
   const [activeTab, setActiveTab] = useState(GANIT_KAKSHA.tabs[0].id);
+  const [showQrModal, setShowQrModal] = useState(false);
+  const [copied, setCopied] = useState(false);
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
@@ -39,6 +70,16 @@ export default function GanitKakshaShowcase() {
   const deviceRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-2.5, 0, 2.5]);
 
   const current = GANIT_KAKSHA.tabs.find((t) => t.id === activeTab) || GANIT_KAKSHA.tabs[0];
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(GANIT_KAKSHA.playStoreUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback
+    }
+  };
 
   return (
     <section ref={sectionRef} id="ganit-kaksha" className="py-24 px-4">
@@ -63,16 +104,16 @@ export default function GanitKakshaShowcase() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#151A1E] px-3.5 py-1.5 font-mono text-[11px] text-[#E9EDF0]">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#C6FF5E]/30 bg-[#151A1E] px-3.5 py-1.5 font-mono text-[11px] text-[#E9EDF0] shadow-[0_0_15px_rgba(198,255,94,0.15)]">
             <span className="h-2 w-2 rounded-full bg-[#C6FF5E] animate-pulse" />
-            {GANIT_KAKSHA.playStoreStatus}
+            <span className="text-[#C6FF5E] font-medium">{GANIT_KAKSHA.playStoreStatus}</span>
           </div>
         </motion.div>
 
         {/* Main Product Architecture Frame */}
         <div className="relative rounded-xl arch-plate-elevated p-6 sm:p-10 overflow-hidden">
           <div className="relative z-10 grid gap-10 lg:grid-cols-12 items-center">
-            {/* Left: Feature Storytelling + Architecture + APK Download */}
+            {/* Left: Feature Storytelling + Architecture + Store CTAs */}
             <div className="lg:col-span-7 min-w-0 space-y-6">
               {/* Feature Tabs */}
               <div className="flex flex-wrap gap-2">
@@ -139,7 +180,7 @@ export default function GanitKakshaShowcase() {
                 <div className="rounded-lg bg-[#101417] border border-white/[0.08] p-3">
                   <Globe className="h-4 w-4 text-[#C6FF5E] mx-auto mb-1" />
                   <div className="text-xs font-semibold text-[#E9EDF0]">React + Flutter</div>
-                  <div className="text-[10px] font-mono text-[#77828C]">Vercel &amp; Android</div>
+                  <div className="text-[10px] font-mono text-[#77828C]">Vercel &amp; Google Play</div>
                 </div>
                 <div className="rounded-lg bg-[#101417] border border-white/[0.08] p-3">
                   <Server className="h-4 w-4 text-[#C8D3DC] mx-auto mb-1" />
@@ -153,27 +194,59 @@ export default function GanitKakshaShowcase() {
                 </div>
               </div>
 
-              {/* APK Download & External Links (preserved) */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <MagneticButton
-                  href={GANIT_KAKSHA.apkViewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#C6FF5E] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#090B0D] transition-all hover:brightness-105"
-                >
-                  <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-                  Download Ganit-Kaksha APK
-                </MagneticButton>
+              {/* Google Play Store CTAs & Multi-Device Access */}
+              <div className="space-y-3 pt-1">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* Primary CTA: Google Play Store link (direct intent for mobile, web link for desktop) */}
+                  <MagneticButton
+                    href={GANIT_KAKSHA.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2.5 rounded-lg bg-[#C6FF5E] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#090B0D] transition-all hover:brightness-105 shadow-[0_0_20px_rgba(198,255,94,0.25)] hover:shadow-[0_0_28px_rgba(198,255,94,0.45)]"
+                  >
+                    <GooglePlayIcon className="h-4 w-4 shrink-0" />
+                    <span>Get on Google Play</span>
+                    <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </MagneticButton>
 
-                <a
-                  href={GANIT_KAKSHA.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#101417] px-4 py-3.5 font-mono text-xs font-medium text-[#E9EDF0] hover:border-white/30 transition"
-                >
-                  <Youtube className="h-4 w-4 text-[#C6FF5E]" />
-                  4.5K+ Subs Channel
-                </a>
+                  {/* Desktop QR Code quick scanner */}
+                  <button
+                    type="button"
+                    onClick={() => setShowQrModal(true)}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#101417] px-4 py-3.5 font-mono text-xs font-medium text-[#E9EDF0] hover:border-[#C6FF5E]/50 hover:text-[#C6FF5E] transition"
+                  >
+                    <QrCode className="h-4 w-4 text-[#C6FF5E]" />
+                    <span className="hidden sm:inline">Scan QR to Install</span>
+                    <span className="sm:hidden">Scan QR</span>
+                  </button>
+
+                  {/* YouTube Community */}
+                  <a
+                    href={GANIT_KAKSHA.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#101417] px-4 py-3.5 font-mono text-xs font-medium text-[#E9EDF0] hover:border-white/30 transition"
+                  >
+                    <Youtube className="h-4 w-4 text-[#FF0000]" />
+                    <span>4.5K+ Subs</span>
+                  </a>
+                </div>
+
+                {/* Sideload / Direct APK fallback note */}
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#77828C] pt-0.5">
+                  <span className="text-[#9BA6B0]">Need manual testing?</span>
+                  <a
+                    href={GANIT_KAKSHA.apkViewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#C8D3DC] hover:text-[#C6FF5E] transition underline underline-offset-2"
+                  >
+                    <Download className="h-3 w-3" />
+                    Direct APK backup
+                  </a>
+                  <span className="text-white/20">•</span>
+                  <span className="text-[#9BA6B0]">Package: com.ganitkaksha.app</span>
+                </div>
               </div>
             </div>
 
@@ -211,8 +284,9 @@ export default function GanitKakshaShowcase() {
                             {current.label}
                           </div>
                         </div>
-                        <span className="rounded border border-[#C6FF5E]/30 bg-[#C6FF5E]/10 px-2 py-0.5 text-[10px] font-mono text-[#C6FF5E]">
-                          v1.0 APK
+                        <span className="flex items-center gap-1 rounded border border-[#C6FF5E]/40 bg-[#C6FF5E]/10 px-2 py-0.5 text-[10px] font-mono font-medium text-[#C6FF5E]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#C6FF5E] animate-pulse" />
+                          Google Play
                         </span>
                       </div>
 
@@ -234,8 +308,8 @@ export default function GanitKakshaShowcase() {
                           <div className="text-[11px] font-semibold text-[#E9EDF0]">Admin / Teacher / Student</div>
                         </div>
                         <div className="rounded-lg bg-[#151A1E] p-2.5 border border-white/[0.06]">
-                          <div className="text-[10px] font-mono text-[#77828C]">EVALUATION</div>
-                          <div className="text-[11px] font-semibold text-[#C6FF5E]">AI Short-Answer</div>
+                          <div className="text-[10px] font-mono text-[#77828C]">STORE</div>
+                          <div className="text-[11px] font-semibold text-[#C6FF5E]">Play Store Live</div>
                         </div>
                       </div>
                     </motion.div>
@@ -243,13 +317,13 @@ export default function GanitKakshaShowcase() {
 
                   {/* Hardware Screen Footer CTA */}
                   <a
-                    href={GANIT_KAKSHA.apkViewUrl}
+                    href={GANIT_KAKSHA.playStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full rounded-lg bg-[#C6FF5E] py-2.5 font-mono text-xs font-bold text-[#090B0D] hover:brightness-105 transition"
+                    className="flex items-center justify-center gap-2 w-full rounded-lg bg-[#C6FF5E] py-2.5 font-mono text-xs font-bold text-[#090B0D] hover:brightness-105 transition shadow-[0_4px_16px_rgba(198,255,94,0.3)]"
                   >
-                    <Download className="h-3.5 w-3.5" />
-                    INSTALL ANDROID APK
+                    <GooglePlayIcon className="h-4 w-4" />
+                    OPEN IN PLAY STORE
                   </a>
                 </div>
               </SpatialCard>
@@ -257,6 +331,96 @@ export default function GanitKakshaShowcase() {
           </div>
         </div>
       </div>
+
+      {/* QR Code Modal for Desktop / Web Users */}
+      <AnimatePresence>
+        {showQrModal && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={() => setShowQrModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 12 }}
+              transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-sm rounded-2xl border border-white/[0.15] bg-[#101417] p-6 shadow-2xl"
+            >
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setShowQrModal(false)}
+                className="absolute top-4 right-4 rounded-lg p-1.5 text-[#77828C] hover:text-[#E9EDF0] hover:bg-white/[0.08] transition"
+                aria-label="Close modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              {/* Modal Header */}
+              <div className="flex items-center gap-2.5 mb-4">
+                <div className="p-2 rounded-lg bg-[#C6FF5E]/10 border border-[#C6FF5E]/30">
+                  <GooglePlayIcon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-bold text-[#E9EDF0]">
+                    Ganit-Kaksha Android App
+                  </h3>
+                  <p className="font-mono text-[11px] text-[#C6FF5E]">
+                    Google Play Store • Official Release
+                  </p>
+                </div>
+              </div>
+
+              {/* Scannable High-Contrast QR Code Card */}
+              <div className="bg-white rounded-xl p-4 flex flex-col items-center justify-center shadow-inner">
+                <QRCodeSVG
+                  value={GANIT_KAKSHA.playStoreUrl}
+                  size={190}
+                  level="H"
+                  includeMargin={false}
+                />
+              </div>
+
+              {/* Instructions */}
+              <p className="text-center text-xs text-[#9BA6B0] mt-4 leading-relaxed">
+                Scan this QR code with your phone camera or Google Lens to open Ganit-Kaksha directly on the Google Play Store.
+              </p>
+
+              {/* Interactive Action Buttons */}
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#151A1E] py-2.5 font-mono text-xs text-[#E9EDF0] hover:border-[#C6FF5E]/40 hover:text-[#C6FF5E] transition"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#C6FF5E]" />
+                      <span className="text-[#C6FF5E]">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy Link</span>
+                    </>
+                  )}
+                </button>
+
+                <a
+                  href={GANIT_KAKSHA.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-lg bg-[#C6FF5E] py-2.5 font-mono text-xs font-bold text-[#090B0D] hover:brightness-105 transition"
+                >
+                  <span>Open Store</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
